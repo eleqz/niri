@@ -139,8 +139,8 @@ impl Data {
         let mut logical_pos = Self::scale_by_working_area(self.working_area, self.pos);
 
         // Make sure the window doesn't go too much off-screen. Numbers taken from Mutter.
-        let min_on_screen_hor = f64::clamp(self.size.w / 4., 10., 75.);
-        let min_on_screen_ver = f64::clamp(self.size.h / 4., 10., 75.);
+        let min_on_screen_hor = f64::clamp(self.size.w / 4., 0., 0.);
+        let min_on_screen_ver = f64::clamp(self.size.h / 4., 0., 0.);
         let max_off_screen_hor = f64::max(0., self.size.w - min_on_screen_hor);
         let max_off_screen_ver = f64::max(0., self.size.h - min_on_screen_ver);
 
