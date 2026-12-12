@@ -3424,7 +3424,7 @@ impl<W: LayoutElement> ScrollingSpace<W> {
                     col.tab_indicator_area(),
                     col.tiles.len(),
                     scale,
-                    pos_in - column_pos,
+                    pos_in - col_pos,
                 ) {
                     let hit = HitType::Activate {
                         is_tab_indicator: true,

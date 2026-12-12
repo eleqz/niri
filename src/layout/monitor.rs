@@ -917,7 +917,7 @@ impl<W: LayoutElement> Monitor<W> {
         // instant anyway.
         if let Some(source_workspace_idx) = self.idx_of_ws(source_id) {
             old_render_pos.y +=
-                self.workspace_size_with_gap(1.).h * (source_workspace_idx as f64 - new_idx as f64);
+                self.workspace_size(1.).h * (source_workspace_idx as f64 - new_idx as f64);
         }
 
         let (tile, new_render_pos) = self.workspaces[new_idx]
@@ -970,7 +970,7 @@ impl<W: LayoutElement> Monitor<W> {
 
         // Animate vertical movement between workspaces.
         old_render_pos.y +=
-            self.workspace_size_with_gap(1.).h * (source_workspace_idx as f64 - new_idx as f64);
+            self.workspace_size(1.).h * (source_workspace_idx as f64 - new_idx as f64);
 
         // If the view is following the column, match the animation.
         let config = if activate {
